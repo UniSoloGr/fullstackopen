@@ -21,6 +21,9 @@ const asObject = anecdote => ({
 const useAnecdoteStore = create((set) => ({
   anecdotes: anecdotesAtStart.map(asObject),
   actions: {
+    add: anecdote => set(
+      state => ({ anecdotes: state.anecdotes.concat(anecdote) })
+    ),
     vote: id => set(
       state => ({
         anecdotes: state.anecdotes.map(anecdote =>
