@@ -7,7 +7,7 @@ const AnecdoteForm = () => {
   const addAnecdote = (e) => {
     e.preventDefault()
     const content = e.target.anecdote.value
-    add({ id: getId(), content, votes: 0 })
+    add(content)
     e.target.reset()
   }
 

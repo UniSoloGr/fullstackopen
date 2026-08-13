@@ -14,9 +14,6 @@ const useAnecdoteStore = create((set) => ({
   anecdotes: [],
   filter: '',
   actions: {
-    add: anecdote => set(
-      state => ({ anecdotes: state.anecdotes.concat(anecdote) })
-    ),
     vote: id => set(
       state => ({
         anecdotes: state.anecdotes.map(anecdote =>
@@ -25,6 +22,10 @@ const useAnecdoteStore = create((set) => ({
       })
     ),
     setFilter: value => set(() => ({ filter: value })),
+    add: async (content) => {
+      const newAnecdote = await anecdoteService.createNew(content)
+      set((state) => ({ anecdotes: state.anecdotes.concat(newAnecdote)}))
+    },
     initialize: async () => {
       const anecdotes = await anecdoteService.getAll()
       set(() => ({ anecdotes }))
