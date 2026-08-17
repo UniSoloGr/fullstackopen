@@ -1,10 +1,10 @@
 import { useAnecdotes, useAnecdoteActions } from '../store/anecdoteStore'
-import { useNotificationText } from '../store/notificationStore'
+import { useNotificationText, useNotificationActions } from '../store/notificationStore'
 import Notification from '../components/Notification'
 
 const AnecdoteList = () => {
   const anecdotes = useAnecdotes().toSorted((a, b) => b.votes- a.votes)
-  const { vote } = useAnecdoteActions()
+  const { vote, remove } = useAnecdoteActions()
   const notificationText = useNotificationText()
 
   return (
@@ -17,6 +17,7 @@ const AnecdoteList = () => {
           <div>
             has {anecdote.votes}
             <button onClick={() => vote(anecdote.id)}>vote</button>
+            {anecdote.votes === 0 && <button onClick={() => remove(anecdote.id)}>remove</button>}
           </div>
         </div>
       ))}

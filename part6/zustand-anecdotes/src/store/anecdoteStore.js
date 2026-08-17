@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 import anecdotes from '../services/anecdotes'
 import anecdoteService from '../services/anecdotes'
-import { useIndexStore } from './notificationStore'
+import { useNotificationStore } from './notificationStore'
 
 const getId = () => (100000 * Math.random()).toFixed(0)
 
@@ -23,7 +23,7 @@ const useAnecdoteStore = create((set, get) => ({
       set(state => ({
         anecdotes: state.anecdotes.map(a => a.id === id ? updated : a)
       }))
-      useIndexStore.getState().actions.setNotificationText(
+      useNotificationStore.getState().actions.setNotificationText(
         `Voted '${anecdote.content}'`
       )
     },
@@ -31,8 +31,17 @@ const useAnecdoteStore = create((set, get) => ({
     add: async (content) => {
       const newAnecdote = await anecdoteService.createNew(content)
       set((state) => ({ anecdotes: state.anecdotes.concat(newAnecdote)}))
-      useIndexStore.getState().actions.setNotificationText(
+      useNotificationStore.getState().actions.setNotificationText(
         `New anecdote added '${content}'`
+      )
+    },
+    remove: async (id) => {
+      const removedAnecdote = await anecdoteService.remove(id)
+      set((state) => ({ anecdotes: state.anecdotes.filter(
+        anecdote => anecdote.id !== id
+      )}))
+      useNotificationStore.getState().actions.setNotificationText(
+        `Anecdote removed '${removedAnecdote.content}'`
       )
     },
     initialize: async () => {

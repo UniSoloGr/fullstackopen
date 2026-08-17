@@ -42,8 +42,23 @@ const update = async (id, anecdote) => {
   return await res.json()
 }
 
+const remove = async (id) => {
+  const options = {
+    method: 'DELETE'
+  }
+
+  const res = await fetch(`${baseUrl}/${id}`, options)
+
+  if (!res.ok) {
+    throw new Error('Failed to remove an anecdote')
+  }
+
+  return await res.json()
+}
+
 export default {
   getAll,
   createNew,
-  update
+  update,
+  remove
 }

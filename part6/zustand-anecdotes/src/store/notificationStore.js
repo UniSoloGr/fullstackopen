@@ -1,6 +1,6 @@
 import { create } from "zustand";
 
-const useIndexStore = create((set) => ({
+const useNotificationStore = create((set) => ({
   notificationText: null,
 
   actions: {
@@ -14,6 +14,6 @@ const useIndexStore = create((set) => ({
   }
 }))
 
-export const useNotificationText = () => useIndexStore((state) => state.notificationText)
-export const useIndexActions = () => useIndexStore((state) => state.actions)
-export { useIndexStore }
+export const useNotificationText = () => useNotificationStore((state) => state.notificationText)
+export const useNotificationActions = () => useNotificationStore((state) => state.actions)
+export { useNotificationStore }
