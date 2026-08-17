@@ -1,6 +1,7 @@
 import AnecdoteList from './components/AnecdoteList'
 import AnecdoteForm from './components/AnecdoteForm'
-import { useAnecdoteActions } from './store'
+
+import { useAnecdoteActions } from './store/anecdoteStore'
 import Filter from './components/Filter'
 import { useEffect } from 'react'
 
