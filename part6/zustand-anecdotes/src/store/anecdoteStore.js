@@ -54,14 +54,13 @@ const useAnecdoteStore = create(devtools((set, get) => ({
 export default useAnecdoteStore
 
 export const useAnecdotes = () => {
-  const anecdotes = useAnecdoteStore((state) => state.anecdotes)
+  const anecdotes = [...useAnecdoteStore((state) => state.anecdotes)].sort((a, b) => b.votes - a.votes)
   const filter = useAnecdoteStore((state) => state.filter)
   const filteredAnecdotes = anecdotes.filter(
     anecdote => (
       anecdote.content.toLowerCase().includes(filter.toLowerCase())
     )
   )
-  if (filter === '') return anecdotes
   return filteredAnecdotes
 }
 export const useFilter = () => useAnecdoteStore((state) => state.filter)
