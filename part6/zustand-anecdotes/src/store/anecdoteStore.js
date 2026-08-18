@@ -1,7 +1,7 @@
 import { create } from 'zustand'
-import anecdotes from '../services/anecdotes'
 import anecdoteService from '../services/anecdotes'
 import { useNotificationStore } from './notificationStore'
+import { devtools } from 'zustand/middleware'
 
 const getId = () => (100000 * Math.random()).toFixed(0)
 
@@ -11,7 +11,7 @@ const asObject = anecdote => ({
   votes: 0
 })
 
-const useAnecdoteStore = create((set, get) => ({
+const useAnecdoteStore = create(devtools((set, get) => ({
   anecdotes: [],
   filter: '',
   actions: {
@@ -49,7 +49,9 @@ const useAnecdoteStore = create((set, get) => ({
       set(() => ({ anecdotes }))
     }
   },
-}))
+})))
+
+export default useAnecdoteStore
 
 export const useAnecdotes = () => {
   const anecdotes = useAnecdoteStore((state) => state.anecdotes)
