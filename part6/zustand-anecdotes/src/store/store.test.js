@@ -61,4 +61,5 @@ describe('useAnecdoteActions', () => {
     const { result: anecdoteResult } = renderHook(() => useAnecdotes())
     expect(anecdoteResult.current).toStrictEqual(mockAnecdotes.sort((a, b) => b.votes - a.votes))
   })
+
 })
