@@ -26,14 +26,14 @@ const createNew = async (content) => {
   return await res.json()
 }
 
-const update = async (id, anecdote) => {
+const update = async (anecdote) => {
   const options = {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(anecdote)
   }
 
-  const res = await fetch(`${baseUrl}/${id}`, options)
+  const res = await fetch(`${baseUrl}/${anecdote.id}`, options)
 
   if (!res.ok) {
     throw new Error('Failed to create an anecdote')

@@ -19,9 +19,21 @@ export const useAnecdotes = () => {
     }
   })
 
+  const updateAnecdoteMutation = useMutation({
+    mutationFn: anecdoteService.update,
+    onSuccess: (updatedAnecdote) => {
+      const anecdotes = queryClient.getQueryData(['anecdotes'])
+      queryClient.setQueryData(['anecdotes'], anecdotes.map(anecdote => 
+        anecdote.id === updatedAnecdote.id ? updatedAnecdote : anecdote
+      ))
+    }})
+
   return {
     anecdotes: result.data,
     status: result.status,
-    addAnecdote: (content) => newAnecdoteMutation.mutate(content)
+    addAnecdote: (content) => newAnecdoteMutation.mutate(content),
+    vote: (anecdote) => updateAnecdoteMutation.mutate(
+      { ...anecdote, votes: anecdote.votes + 1 }
+    )
   }
 }

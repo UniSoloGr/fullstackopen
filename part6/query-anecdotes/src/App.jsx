@@ -3,10 +3,11 @@ import Notification from './components/Notification'
 import { useAnecdotes } from './hooks/useAnecdotes' 
 
 const App = () => {
+  const { anecdotes, status, vote } = useAnecdotes()
+
   const handleVote = (anecdote) => {
-    console.log('vote')
+    vote(anecdote)
   }
-  const { anecdotes, status } = useAnecdotes()
 
   if (status === "error") {
     return <div>loading data...</div>
