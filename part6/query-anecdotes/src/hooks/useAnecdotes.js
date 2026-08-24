@@ -17,7 +17,8 @@ export const useAnecdotes = () => {
     onSuccess: (newAnecdote) => {
       const anecdotes = queryClient.getQueryData(['anecdotes'])
       queryClient.setQueryData(['anecdotes'], anecdotes.concat(newAnecdote))
-    }
+      return newAnecdote
+    },
   })
 
   const updateAnecdoteMutation = useMutation({
@@ -32,7 +33,7 @@ export const useAnecdotes = () => {
   return {
     anecdotes: result.data,
     status: result.status,
-    addAnecdote: (content) => newAnecdoteMutation.mutate(content),
+    addAnecdote: (content) => newAnecdoteMutation.mutateAsync(content),
     vote: (anecdote) => updateAnecdoteMutation.mutate(
       { ...anecdote, votes: anecdote.votes + 1 }
     )

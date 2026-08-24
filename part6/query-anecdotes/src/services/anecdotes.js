@@ -20,7 +20,7 @@ const createNew = async (content) => {
   const res = await fetch(baseUrl, options)
 
   if (!res.ok) {
-    throw new Error('Failed to create an anecdote')
+    throw new Error('Failed to create new anecdote')
   }
 
   return await res.json()

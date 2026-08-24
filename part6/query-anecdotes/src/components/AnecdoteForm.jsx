@@ -6,12 +6,17 @@ const AnecdoteForm = () => {
   const { addAnecdote: addAnecdoteToServer } = useAnecdotes()
   const { updateNotification } = useContext(NotificationContext)
 
-  const onCreate = (event) => {
+  const onCreate = async (event) => {
     event.preventDefault()
     const content = event.target.anecdote.value
     event.target.reset()
-    updateNotification(`${content} created`)
-    addAnecdoteToServer(content)
+    try {
+      await addAnecdoteToServer(content)
+      updateNotification(`${content} created`)
+    } catch (error) {
+      console.log(error);
+      updateNotification('error: too short anecdote, must have length 5 or more')
+    }
   }
 
   return (
