@@ -7,6 +7,7 @@ export const useAnecdotes = () => {
   const result = useQuery({
     queryKey: ['anecdotes'],
     queryFn: anecdoteService.getAll,
+    refetchOnWindowFocus: false,
     retry: 3
     }
   )
