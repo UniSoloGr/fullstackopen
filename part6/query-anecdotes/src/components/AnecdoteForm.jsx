@@ -1,10 +1,9 @@
 import { useAnecdotes } from "../hooks/useAnecdotes"
-import { useContext } from "react"
-import NotificationContext from "./NotificationContext"
+import useNotification from "../hooks/useNotify"
 
 const AnecdoteForm = () => {
   const { addAnecdote: addAnecdoteToServer } = useAnecdotes()
-  const { updateNotification } = useContext(NotificationContext)
+  const { updateNotification } = useNotification()
 
   const onCreate = async (event) => {
     event.preventDefault()

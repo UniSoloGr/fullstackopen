@@ -2,16 +2,11 @@ import AnecdoteForm from './components/AnecdoteForm'
 import Notification from './components/Notification'
 import { useAnecdotes } from './hooks/useAnecdotes' 
 import { useState } from 'react'
-import NotificationContext from './components/NotificationContext'
+import useNotification from './hooks/useNotify'
 
 const App = () => {
   const { anecdotes, status, vote } = useAnecdotes()
-  const [ notification, setNotification ] = useState(null)
-
-  const updateNotification = (content) => {
-    setNotification(content)
-    setTimeout(() => setNotification(null), 5000)
-  } 
+  const { updateNotification } = useNotification()
 
   const handleVote = (anecdote) => {
     vote(anecdote)
@@ -25,7 +20,7 @@ const App = () => {
   }
 
   return (
-    <NotificationContext.Provider value={{ notification, updateNotification }}>
+    <div>
       <h3>Anecdote app</h3>
 
       <Notification />
@@ -40,7 +35,7 @@ const App = () => {
           </div>
         </div>
       ))}
-    </NotificationContext.Provider>
+    </div>
   )
 }
 
